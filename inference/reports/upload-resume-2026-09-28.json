@@ -1,0 +1,83 @@
+{
+  "observedAt": "2026-09-28T07:14:27.333403+00:00",
+  "cluster": "testnet",
+  "program": "BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB",
+  "configuration": {
+    "lanes": 16,
+    "batchSize": 64,
+    "pipeline": 1
+  },
+  "windowStart": "2026-09-28T07:12:22.810Z",
+  "windowEnd": "2026-09-28T07:14:14.237Z",
+  "confirmedWrites": 12465,
+  "seconds": 111.427,
+  "writesPerSecond": 111.86696222639037,
+  "previousRecordedWritesPerSecond": 47.54,
+  "comparisonNote": "Different live testnet runs; not a controlled benchmark",
+  "progressPercent": 42.68458084419053,
+  "resumePrefixChecks": [
+    {
+      "resumeVerified": "weight-218",
+      "address": "2YZDxNYFwPTkUtpintoPdkqh1B6QM4JtTRpG7bg4WdHB",
+      "savedOffset": 1443968,
+      "verifiedOffset": 1684608,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446013603"
+    },
+    {
+      "resumeVerified": "weight-217",
+      "address": "GZQgUvSZZaz62VE7FLVWTypQPSa8thyFaQJ6qqve15LV",
+      "savedOffset": 1203328,
+      "verifiedOffset": 1203328,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446013626"
+    },
+    {
+      "resumeVerified": "weight-210",
+      "address": "6dG8MpCj7gyRxWHoYrJakJKsFn42CmkcPnH6dxjdkca4",
+      "savedOffset": 6497408,
+      "verifiedOffset": 6738048,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446013645"
+    },
+    {
+      "resumeVerified": "weight-213",
+      "address": "6V6HGRfftqwsrDUJSVWqVijQeGtKsSopcKnTtpaGjACB",
+      "savedOffset": 5294208,
+      "verifiedOffset": 5534848,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446013686"
+    },
+    {
+      "resumeVerified": "weight-211",
+      "address": "DXUWm8xg7duMsnzA1pRMU6TRFUbLh6PL35UgoWKPrjbr",
+      "savedOffset": 6738048,
+      "verifiedOffset": 6738048,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446013698"
+    },
+    {
+      "resumeVerified": "weight-214",
+      "address": "13EHB7ZbNskn9Mc3ZuH6DAkpCNdhVSbYUEVg2uXp3cTL",
+      "savedOffset": 6016128,
+      "verifiedOffset": 6256768,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446013730"
+    },
+    {
+      "resumeVerified": "weight-216",
+      "address": "G7Wra8dMTyBBQWNbh9HDMjXusohs65kZ7ptzxzQuytFN",
+      "savedOffset": 2406528,
+      "verifiedOffset": 2406528,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446013751"
+    }
+  ]
+}

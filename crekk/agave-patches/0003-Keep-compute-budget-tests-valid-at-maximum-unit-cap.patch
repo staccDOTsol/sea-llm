@@ -1,0 +1,27 @@
+From 60a55aa76768537935c409ede3ed23173a9d6638 Mon Sep 17 00:00:00 2001
+From: stacc <stacc@Williams-MacBook-Pro-2.local>
+Date: Sun, 4 Oct 2026 22:19:01 -0400
+Subject: [PATCH 3/4] Keep compute budget tests valid at maximum unit cap
+
+---
+ compute-budget-instruction/src/instructions_processor.rs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/compute-budget-instruction/src/instructions_processor.rs b/compute-budget-instruction/src/instructions_processor.rs
+index 4223447..5ef3f01 100644
+--- a/compute-budget-instruction/src/instructions_processor.rs
++++ b/compute-budget-instruction/src/instructions_processor.rs
+@@ -80,7 +80,9 @@ mod tests {
+         );
+         test!(
+             &[
+-                ComputeBudgetInstruction::set_compute_unit_limit(MAX_COMPUTE_UNIT_LIMIT + 1),
++                ComputeBudgetInstruction::set_compute_unit_limit(
++                    MAX_COMPUTE_UNIT_LIMIT.saturating_add(1),
++                ),
+                 Instruction::new_with_bincode(Pubkey::new_unique(), &0_u8, vec![]),
+             ],
+             Ok(ComputeBudgetLimits {
+-- 
+2.43.0
+

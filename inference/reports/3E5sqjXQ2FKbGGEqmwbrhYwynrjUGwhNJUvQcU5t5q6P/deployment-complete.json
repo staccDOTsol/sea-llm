@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-06T23:02:20.244Z",
+  "cluster": "custom",
+  "genesis": "3E5sqjXQ2FKbGGEqmwbrhYwynrjUGwhNJUvQcU5t5q6P",
+  "program": "BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB",
+  "registry": "EZpV9751ZqMwwzZUhUvLkzn9GMhRX5T5UTjoKgNwvks8",
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "weightAccounts": 569,
+  "totalAccountBytes": 4224531264,
+  "payloadsReadBack": true,
+  "registrySealConfirmed": true,
+  "finality": "confirmed; finalized audit pending"
+}

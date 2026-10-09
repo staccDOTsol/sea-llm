@@ -1,0 +1,169 @@
+diff --git a/accounts-db/src/accounts.rs b/accounts-db/src/accounts.rs
+index 19ad421..f50f573 100644
+--- a/accounts-db/src/accounts.rs
++++ b/accounts-db/src/accounts.rs
+@@ -6,7 +6,7 @@ use {
+             AccountsAddRootTiming, AccountsDb, LoadHint, LoadedAccount, PopulateReadCache,
+             ScanAccountStorageData, ScanStorageResult, UpdateIndexThreadSelection,
+         },
+-        accounts_index::IndexKey,
++        accounts_index::{AccountIndex, IndexKey},
+         accounts_scan::{ScanConfig, ScanError, ScanResult},
+         ancestors::Ancestors,
+         is_loadable::IsLoadable as _,
+@@ -364,7 +364,11 @@ impl Accounts {
+         // crekk: prefer the program-id secondary index — direct lookups over this
+         // program's pubkeys instead of a full crawl of every account. Fall back to
+         // the full scan only for callers that did not enable the index.
+-        if self.accounts_db.account_indexes.include_key(program_id) {
++        // include_key() is true whenever no include/exclude list is set, so the
++        // index itself must be enabled; otherwise every scan read an empty index.
++        if self.accounts_db.account_indexes.contains(&AccountIndex::ProgramId)
++            && self.accounts_db.account_indexes.include_key(program_id)
++        {
+             self.accounts_db
+                 .index_scan_accounts(
+                     ancestors,
+diff --git a/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs b/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
+index ce74416..eaf2ec8 100644
+--- a/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
++++ b/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
+@@ -39,7 +39,11 @@ pub(crate) struct GreedySchedulerConfig {
+ impl Default for GreedySchedulerConfig {
+     fn default() -> Self {
+         Self {
+-            target_scheduled_cus: MAX_BLOCK_UNITS / 4,
++            // crekk: MAX_BLOCK_UNITS is 2^52, which made the per-thread target
++            // unbounded, so one worker batched many heavy transactions past
++            // the slot and the whole batch was retried. Keep about one
++            // ~0.1 s transaction in flight per worker (32 workers).
++            target_scheduled_cus: 32 * 24_000_000,
+             max_scanned_transactions_per_scheduling_pass: 100_000,
+             target_transactions_per_batch: TARGET_NUM_TRANSACTIONS_PER_BATCH,
+             target_entry_bytes_per_batch: DEFAULT_TARGET_ENTRY_BYTES_PER_BATCH,
+diff --git a/feature-set/src/lib.rs b/feature-set/src/lib.rs
+index e2e4d4f..f600510 100644
+--- a/feature-set/src/lib.rs
++++ b/feature-set/src/lib.rs
+@@ -53,6 +53,7 @@ pub struct FeatureSnapshot {
+     pub disable_zk_elgamal_proof_program: bool,
+     pub reenable_zk_elgamal_proof_program: bool,
+     pub raise_block_limits_to_100m: bool,
++    pub crekk_create_native_mint: bool,
+     pub raise_cpi_nesting_limit_to_8: bool,
+     pub provide_instruction_data_offset_in_vm_r2: bool,
+     pub create_account_allow_prefund: bool,
+@@ -146,6 +147,7 @@ impl From<&AHashMap<Pubkey, u64>> for FeatureSnapshot {
+             disable_zk_elgamal_proof_program: is_active(&disable_zk_elgamal_proof_program::ID),
+             reenable_zk_elgamal_proof_program: is_active(&reenable_zk_elgamal_proof_program::ID),
+             raise_block_limits_to_100m: is_active(&raise_block_limits_to_100m::ID),
++            crekk_create_native_mint: is_active(&crekk_create_native_mint::ID),
+             raise_cpi_nesting_limit_to_8: is_active(&raise_cpi_nesting_limit_to_8::ID),
+             provide_instruction_data_offset_in_vm_r2: is_active(
+                 &provide_instruction_data_offset_in_vm_r2::ID,
+@@ -1301,6 +1303,11 @@ pub mod reenable_zk_elgamal_proof_program {
+     solana_pubkey::declare_id!("zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN");
+ }
+ 
++/// crekk: creates the SPL Token native mint, which genesis did not include.
++pub mod crekk_create_native_mint {
++    solana_pubkey::declare_id!("2UmfsY2DQQqwVkk7iuNSAKmHgcrgKuDra3LBh5oSypjK");
++}
++
+ pub mod raise_block_limits_to_100m {
+     solana_pubkey::declare_id!("P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz");
+ }
+@@ -2450,6 +2457,10 @@ pub static FEATURE_NAMES: LazyLock<AHashMap<Pubkey, &'static str>> = LazyLock::n
+             raise_block_limits_to_100m::id(),
+             "SIMD-0286: Raise block limit to 100M",
+         ),
++        (
++            crekk_create_native_mint::id(),
++            "crekk: create the SPL Token native mint",
++        ),
+         (
+             raise_account_cu_limit::id(),
+             "SIMD-0306: Raise account CU limit to 40% max",
+diff --git a/runtime/src/bank.rs b/runtime/src/bank.rs
+index 3a69f6e..abcf1e2 100644
+--- a/runtime/src/bank.rs
++++ b/runtime/src/bank.rs
+@@ -4903,6 +4903,23 @@ impl Bank {
+ 
+     /// Technically this issues (or even burns!) new lamports,
+     /// so be extra careful for its usage
++    /// crekk: stores the SPL Token native mint exactly as genesis_utils does
++    /// for clusters that include it, once, if the account does not exist.
++    fn create_spl_token_native_mint(&mut self) {
++        let address = spl_generic_token::token::native_mint::id();
++        if self.get_account(&address).is_some() {
++            return;
++        }
++        let account = AccountSharedData::from(Account {
++            owner: spl_generic_token::token::id(),
++            data: spl_generic_token::token::native_mint::ACCOUNT_DATA.to_vec(),
++            lamports: solana_native_token::LAMPORTS_PER_SOL,
++            executable: false,
++            rent_epoch: 1,
++        });
++        self.store_account_and_update_capitalization(&address, &account);
++    }
++
+     pub(crate) fn store_account_and_update_capitalization(
+         &self,
+         pubkey: &Pubkey,
+@@ -6305,6 +6322,10 @@ impl Bank {
+             self.update_rent();
+         }
+ 
++        if new_feature_activations.contains(&feature_set::crekk_create_native_mint::id()) {
++            self.create_spl_token_native_mint();
++        }
++
+         if new_feature_activations.contains(&feature_set::pico_inflation::id()) {
+             *self.inflation.write().unwrap() = Inflation::pico();
+             self.fee_rate_governor.burn_percent = solana_fee_calculator::DEFAULT_BURN_PERCENT;
+diff --git a/scheduling-utils/src/thread_aware_account_locks.rs b/scheduling-utils/src/thread_aware_account_locks.rs
+index 05f980a..37e1a3a 100644
+--- a/scheduling-utils/src/thread_aware_account_locks.rs
++++ b/scheduling-utils/src/thread_aware_account_locks.rs
+@@ -117,9 +117,7 @@ impl ThreadAwareAccountLocks {
+             self.write_unlock_account(account, thread_id);
+         }
+ 
+-        for account in read_account_locks {
+-            self.read_unlock_account(account, thread_id);
+-        }
++        let _ = read_account_locks;
+     }
+ 
+     /// Returns `ThreadSet` that the given accounts can be scheduled on.
+@@ -137,12 +135,11 @@ impl ThreadAwareAccountLocks {
+             }
+         }
+ 
+-        for account in read_account_locks {
+-            schedulable_threads &= self.read_schedulable_threads(account);
+-            if schedulable_threads.is_empty() {
+-                return None;
+-            }
+-        }
++        // crekk: read locks never constrain the thread choice. The bank still
++        // takes real account locks at execution, so a writer scheduled next
++        // to in-flight readers is retried, never run concurrently. Skipping
++        // them removes most scheduler time for read-heavy inference work.
++        let _ = read_account_locks;
+ 
+         Some(schedulable_threads)
+     }
+@@ -217,9 +214,7 @@ impl ThreadAwareAccountLocks {
+             self.write_lock_account(account, thread_id);
+         }
+ 
+-        for account in read_account_locks {
+-            self.read_lock_account(account, thread_id);
+-        }
++        let _ = read_account_locks;
+     }
+ 
+     /// Locks the given `account` for writing on `thread_id`.

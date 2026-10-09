@@ -1,0 +1,26 @@
+From 4aab0dc4c6f774cec151ace87a04661dd6907803 Mon Sep 17 00:00:00 2001
+From: stacc <stacc@Williams-MacBook-Pro-2.local>
+Date: Sun, 4 Oct 2026 22:20:25 -0400
+Subject: [PATCH 4/4] Match compute budget default test to crekk unit cap
+
+---
+ compute-budget-instruction/src/instructions_processor.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/compute-budget-instruction/src/instructions_processor.rs b/compute-budget-instruction/src/instructions_processor.rs
+index 5ef3f01..7a8b486 100644
+--- a/compute-budget-instruction/src/instructions_processor.rs
++++ b/compute-budget-instruction/src/instructions_processor.rs
+@@ -238,7 +238,8 @@ mod tests {
+                 Instruction::new_with_bincode(Pubkey::new_unique(), &0_u8, vec![]),
+             ],
+             Ok(ComputeBudgetLimits {
+-                compute_unit_limit: DEFAULT_INSTRUCTION_COMPUTE_UNIT_LIMIT * 7,
++                compute_unit_limit:
++                    (DEFAULT_INSTRUCTION_COMPUTE_UNIT_LIMIT * 8).min(MAX_COMPUTE_UNIT_LIMIT),
+                 ..ComputeBudgetLimits::default()
+             })
+         );
+-- 
+2.43.0
+

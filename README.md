@@ -1,86 +1,91 @@
-# Break Solana: Edition 2
+# Break Solana: Edition 3 — Qwen3-8B on crekk
 
-An LLM that runs entirely on-chain on Solana — every matrix multiplication, every attention head, every token generation is a Solana transaction.
+**A social experiment, on crekk.** Qwen3-8B (all 36 layers, 4-bit) runs fully
+on-chain on **crekk**, a single-validator fork of Solana's Agave 4.3 validator.
+Every matmul, norm, RoPE and attention step of a reply is a Solana
+transaction. Live: <https://chat.staccpad.fun> · receipts:
+`https://chat.staccpad.fun/tx/<signature>` · bridge: <https://crekklane.xyz>
 
-## What is this?
+Edition 2 (GPT-Neo 125M on Solana) is in this repo's history at `dd7f13d`.
 
-Break Solana is a GPT-Neo 125M model deployed as a native Solana program. The model weights are stored on-chain as account data, and inference is performed through sequential transactions that execute the transformer forward pass.
+## What is on-chain
 
-**Key stats:**
-- ~191 transactions per token generated
-- 9.6 MB of model weights stored on-chain
-- 8 transformer layers executed as Solana instructions
-- Constant-product game mechanics with 1 SOL entry fee
+- **Weights:** Qwen/Qwen3-8B (`b968826d`), quantized to 4-bit groups of 128:
+  4.22 GB in 569 accounts (~7.4 MB each). Addresses and hashes:
+  `inference/deployments/3E5s…/public.json`; layout: `inference/artifacts/qwen3-8b-q4g128/manifest.json`.
+- **Program** (`inference/program`, SBF v3): rmsnorm, q/k/v projections, RoPE,
+  attention over a KV cache that lives in the chat's state account, SwiGLU FFN,
+  the 151,936-row vocabulary projection and the argmax. Integer matmuls with
+  8-bit activations; a native replay of an on-chain batch matches the KV cache
+  and activations bit for bit (`inference/program/examples/batch_replay.rs`).
+- **Off-chain:** only tokenizing text to ids and back, and a driver that submits
+  transactions (STACC sponsors every fee; users need no wallet).
 
-## Repository Structure
+Program `BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB`, registry
+`EZpV9751ZqMwwzZUhUvLkzn9GMhRX5T5UTjoKgNwvks8`, crekk genesis
+`3E5sqjXQ2FKbGGEqmwbrhYwynrjUGwhNJUvQcU5t5q6P`, RPC `https://rpc-model.staccpad.fun`.
+
+## How a reply is computed
+
+1. **Prompt batch** (ops 20–26): every prompt token (up to 32) goes through each
+   layer together; each weight row is read once and applied to all positions.
+2. **Blocks** (ops 11–14): each matrix is cut into blocks of a few hundred
+   rows; each block is its own transaction, hundreds land in parallel, then merge.
+3. Tiles are sized to ~12M compute units (~12.7 CU per 4-bit multiply-add,
+   measured) so each fits one ~151 ms slot.
+4. The reply decodes token by token; each token feeds back as the next input.
+
+Speed (one box, AMD EPYC 7402P, 24 cores): ~1.5 min per reply token on an idle
+chain; a short chat takes ~20–30 min; several chats share the validator.
+
+## The chain: crekk (`crekk/agave-patches`)
+
+An Agave 4.3.0 fork (branch `crekk` of github.com/staccDOTsol/agave) with:
+
+- per-transaction compute cap raised to `u32::MAX`, block limit to 2^52,
+  256 MiB of loaded account data per transaction, larger shard reads;
+- greedy scheduler: `target_scheduled_cus = 32 * 24M`, read locks skipped in
+  scheduling (the bank still enforces real locks), 32 block-production workers;
+- feature gate `crekk_create_native_mint` (`2UmfsY2D…`) that creates the SPL
+  Token native mint (genesis lacked it);
+- fix: program-account scans no longer read a disabled secondary index
+  (`getProgramAccounts`/`getTokenAccountsByOwner` returned `[]` before).
+
+Patches `0001–0004` are commits on top of `d8d06e8`; `0005` is the live
+working-tree diff. Build **on the validator box** with
+`cargo build --release --bin agave-validator`; programs with
+`cargo build-sbf --arch v3` (SBF v0–v2 deploys are disabled on crekk).
+
+## Repository
 
 ```
-program/          — Solana program (Rust/BPF)
-  src/lib.rs      — Full program source with inference, game logic, and admin close instruction
-  target/deploy/  — Compiled .so binary
-
-website/          — Landing page (React + Tailwind)
-  client/         — Frontend source
-
-reclaim-rent.mjs  — Script to close all program-owned accounts and reclaim rent
-reclaim-now.mjs   — Simplified reclaim script
-check-accounts.mjs — Utility to list all program-owned accounts
+inference/program/   on-chain inference program (Rust, SBF v3) + tests + batch replay
+inference/*.py       export/quantize Qwen3-8B, validate, audit uploads
+inference/reference-math, bench, tpu-relay   reference math, CU bench, TPU relay
+inference/reports/   deployment, smoke and upload audits (public signatures)
+chat/                chat.staccpad.fun: site (Vite), sponsored driver (server.ts),
+                     chain engine (src/chain), progress estimates, OG/token image,
+                     receipt viewer (/tx/<sig>), mainnet CHAT market panel
+crekk/agave-patches/ validator fork patches
+docs/                deployment receipt, site cutover, Raydium on crekk plan + keys
 ```
 
-## Program Instructions
+Run the site against the live API: `cd chat && npm i && SEA_DEV_API=https://chat.staccpad.fun npx vite`.
+Driver next to a validator: `chat/scripts/validator-driver.sh packed` (see the script for env).
 
-| IX Code | Instruction | Description |
-|---------|-------------|-------------|
-| 0 | `start_session` | Begin inference, pay 1 SOL entry fee |
-| 1-19 | `run_layer_*` | Execute transformer layers |
-| 20 | `finalize` | Complete token generation |
-| 21 | `close_session` | Close a player session |
-| 22 | `claim_win` | Claim pot if magic word is generated |
-| 99 | `admin_close` | Admin-only: close any account, reclaim rent |
+## Also on crekk
 
-## How the Game Works
+- **Raydium CLMM + CPMM** (upstream source, our keys): `docs/RAYDIUM-CREKK-KEYS.md`.
+- **crekklane.xyz** bridges tokens between Solana mainnet and crekk (one relayer,
+  custodial for now). The RPC has a `requestAirdrop` faucet for gas.
+- **$CHAT** on Solana mainnet: `DxNXApfiPXYcobrM3NsePAXMDYyaPgB8jfK4yc9ichat`. Its
+  image is a live screenshot of the model's latest finished chat. A memecoin:
+  no revenue share, no promises.
 
-1. Player pays 1 SOL (0.8 to pot, 0.2 dev fee)
-2. Player provides a prompt (up to 32 tokens)
-3. The on-chain LLM generates one token
-4. If the generated token matches the secret "magic word" → player wins the entire pot
-5. If not → SOL stays in pot, pot grows
+## Honest status
 
-## Building
-
-```bash
-# Install Solana CLI
-sh -c "$(curl -sSfL https://release.anza.xyz/v2.2.12/install)"
-
-# Build the program
-cd program
-cargo-build-sbf
-```
-
-## Deploying
-
-```bash
-solana program deploy program/target/deploy/solana_llm.so \
-  --program-id <PROGRAM_KEYPAIR> \
-  -k <AUTHORITY_KEYPAIR>
-```
-
-## Reclaiming Rent
-
-To close all program accounts and reclaim SOL:
-
-```bash
-ADMIN_KEY="<your_base58_key>" node reclaim-now.mjs
-```
-
-## Website
-
-```bash
-cd website
-pnpm install
-pnpm dev
-```
-
-## License
-
-MIT
+n = 1: one validator on one rented server, so there is still a kill switch.
+Receipts expire after ~22 hours (blockstore limit). Replies are capped at 8
+tokens. Solana's validator set is permissionless by design and every replica
+re-executes every matmul; run a second crekk validator and the switch becomes a
+headcount. Fork it.

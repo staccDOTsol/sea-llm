@@ -1,0 +1,68 @@
+{
+  "startedAt": "2026-09-28T10:10:32.604Z",
+  "state": "2pHiU3LzcDEix5KtsDTLXgLehmTSdG9aVBxRiTzUrzdw",
+  "peers": [
+    "http://74.50.83.238:8899",
+    "http://198.96.88.22:8899",
+    "http://64.130.35.119:8899"
+  ],
+  "completeReply": false,
+  "setupMs": 7116,
+  "setupTransactions": 5,
+  "normalizationMs": 7478,
+  "matrixSliceMs": 1385,
+  "verified": true,
+  "storageReclaimed": true,
+  "receipts": [
+    {
+      "signature": "5vFDdt9STEAS91VpdN9ShvWWsnE9kRnnBGFeT8GVRTDvWs8tFkYeJZJbXE6CxGkZZKx6XzsYsb7ZRASNb2qqJA95",
+      "at": "2026-09-28T10:10:38.060Z"
+    },
+    {
+      "signature": "2mACUdt4i1LbHbenWuF1MAE3phDLkqS4UdXdzKEkjrZ8p7NEJUUmT2rzFSkiYeqrUbdVKayLXNPp4Juuj53Bsmmq",
+      "at": "2026-09-28T10:10:39.721Z"
+    },
+    {
+      "signature": "F3g123UnQ5KCfJTyxHmdj6zyqUQzMkc2qaM9Kqd11tppnhg9tWp4X8PcWtUKb5JHAhAf2ea2eweJi3QQYLW3qzY",
+      "at": "2026-09-28T10:10:39.721Z"
+    },
+    {
+      "signature": "csXrjWTFHDuo4QXccsAXCDDVNiCwL9AdFrBVwYUrAbbuXfe6hJeVsneNbECo5H1M6fMjbhk5d7Hj6wZNZ9pYQaJ",
+      "at": "2026-09-28T10:10:39.721Z"
+    },
+    {
+      "signature": "4HYRkpc66F7XVCLbyBdyarPZAWBUCjiJ2SfMv9AGSyuntJfkZDD6Jo22yd554GLsstjq6gogC3JWTNUG8XYWY295",
+      "at": "2026-09-28T10:10:39.721Z"
+    },
+    {
+      "signature": "UAsiYqkB1KXFgGeNHn6Sebkoxv638viCPNQ9mkyz4FgphC3nYmuymSLzR4NW3sJU5c3DFH54R39jdFx1DTqBQTK",
+      "at": "2026-09-28T10:10:40.724Z"
+    },
+    {
+      "signature": "5McbA9mvsMdzubfgfNxBc673Dp1aPyYs9xUY27nJhK9xVinoaaB8L14ZXUVob1Hxuh6B5kahQmpTteehG7tLim74",
+      "at": "2026-09-28T10:10:42.571Z"
+    },
+    {
+      "signature": "3Dm3XLUDPxh8yBXUzFnatSjuX5G4AUyPp9jUdCNyPH2qgBQ6vv2okTWbkyAmV8YUUU9wZyv5JZbFRHSq4dfVAnKw",
+      "at": "2026-09-28T10:10:43.069Z"
+    },
+    {
+      "signature": "oz1BK4b5z6VeSeMQERacJwBpobQQpEfhc183XLJcDd3Ynaf8v7axVgF2qQ5uY8rQagKAYXKiBXQJ8w3b6t9JruL",
+      "at": "2026-09-28T10:10:46.097Z"
+    },
+    {
+      "signature": "5beP85JjmgHPzj92WUfGMA3gAudUYfqmzNHmdWw6eVnGRMeHRRYDR59pnYhWfYvmt4k8xZhyN34F8cxzqoDsnosL",
+      "at": "2026-09-28T10:10:47.133Z"
+    },
+    {
+      "signature": "3D5GH5VxhUkGjQo4XbohYBx5gZ9WuqcCa8iJCZGzggPrqK4c1Ppp55jyJVJweAbCa4ngHaPwoEiGC2ccLQQVxFmU",
+      "lane": 0,
+      "at": "2026-09-28T10:10:48.587Z"
+    },
+    {
+      "signature": "2eoUs1trWqcTnb14PnvyS6pJ8xoEaFgxU67AMhbGbo2a5R181tmwfwinsCJiFZFsceKsEKdjYEUBUnE1VLuBHqkk",
+      "at": "2026-09-28T10:10:49.553Z"
+    }
+  ],
+  "finishedAt": "2026-09-28T10:10:49.553Z"
+}

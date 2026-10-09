@@ -1,0 +1,195 @@
+/* Mainnet market: the same olive-black, acid and mono language as the rest of
+   the page. Pattern: the trade form is the work surface (Operate); the price
+   panel beside it is glanceable state (Monitor). */
+.model-market-grid {
+  --mk-bg: oklch(0.215 0.012 140);
+  --mk-surface: oklch(0.245 0.016 135);
+  --mk-raised: oklch(0.285 0.02 132);
+  --mk-line: oklch(0.4 0.03 130);
+  --mk-line-soft: oklch(0.32 0.02 132);
+  --mk-text: oklch(0.95 0.015 120);
+  --mk-muted: oklch(0.78 0.025 125);
+  --mk-faint: oklch(0.62 0.025 128);
+  --mk-acid: oklch(0.94 0.2 122);
+  --mk-acid-hover: oklch(0.9 0.21 123);
+  --mk-acid-press: oklch(0.84 0.2 124);
+  --mk-acid-soft: oklch(0.94 0.2 122 / 0.12);
+  --mk-warn: oklch(0.84 0.13 80);
+  --mk-danger: oklch(0.7 0.18 35);
+  --mk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(340px, 0.9fr);
+  gap: 1px;
+  align-items: stretch;
+  background: var(--mk-line-soft);
+  border: 1px solid var(--mk-line-soft);
+  color: var(--mk-text);
+  font: 14px/1.5 Inter, Arial, sans-serif;
+  text-align: left;
+}
+.model-market-grid * { box-sizing: border-box; }
+
+.mk-panel { min-width: 0; background: var(--mk-bg); padding: 22px 24px 24px; display: flex; flex-direction: column; animation: mk-enter 0.45s var(--mk-ease) both; }
+.mk-trade { background: var(--mk-surface); animation-delay: 0.06s; }
+.mk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--mk-line-soft); margin-bottom: 20px; }
+.mk-label, .mk-pill, .mk-stats dt, .mk-balances dt, .mk-quote dt, .mk-chips button, .mk-link, .mk-foot, .mk-chart figcaption, .mk-activity span, .mk-wallet-btn span, .mk-side button, .mk-unit, .mk-hint {
+  font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; font-weight: 500;
+}
+.mk-label { margin: 0; color: var(--mk-muted); text-transform: uppercase; }
+.mk-subhead { margin: 26px 0 10px; }
+
+/* Live/pending pill: the dot is the only motion that loops, and only when live. */
+.mk-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 9px; border: 1px solid var(--mk-line); color: var(--mk-muted); white-space: nowrap; }
+.mk-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--mk-faint); }
+.mk-pill[data-state="live"] { border-color: var(--mk-acid); color: var(--mk-acid); }
+.mk-pill[data-state="live"] i { background: var(--mk-acid); animation: mk-pulse 1.8s ease-in-out infinite; }
+.mk-pill[data-state="error"] { border-color: var(--mk-danger); color: var(--mk-danger); }
+.mk-pill[data-state="error"] i { background: var(--mk-danger); }
+.mk-pill[data-state="pending"] i, .mk-pill[data-state="checking"] i { background: var(--mk-warn); }
+
+/* Price */
+.mk-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.mk-price-value { font: 800 clamp(48px, 6vw, 76px)/0.9 "Barlow Condensed", Impact, sans-serif; letter-spacing: -0.02em; color: var(--mk-acid); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mk-price-unit { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: 0.08em; color: var(--mk-muted); }
+.mk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 18px; border-top: 1px solid var(--mk-line-soft); border-bottom: 1px solid var(--mk-line-soft); }
+.mk-stats div { padding: 11px 12px 12px 0; min-width: 0; }
+.mk-stats div + div { padding-left: 14px; border-left: 1px solid var(--mk-line-soft); }
+.mk-stats dt { color: var(--mk-faint); }
+.mk-stats dd { margin: 4px 0 0; font: 500 14px "IBM Plex Mono", monospace; color: var(--mk-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* Chart */
+.mk-chart { margin: 0; border: 1px solid var(--mk-line-soft); background: oklch(0.19 0.01 140); }
+.mk-chart svg { display: block; width: 100%; height: 210px; }
+.mk-chart-grid { stroke: var(--mk-line-soft); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 2 4; }
+.mk-chart-area { fill: var(--mk-acid-soft); }
+.mk-chart-line { fill: none; stroke: var(--mk-acid); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: mk-draw 0.9s var(--mk-ease) 0.15s forwards; }
+.mk-chart-dot { fill: var(--mk-acid); }
+.mk-chart figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--mk-line-soft); color: var(--mk-faint); }
+.mk-note { margin: 10px 0 0; max-width: 62ch; color: var(--mk-faint); font-size: 12px; line-height: 1.55; }
+
+/* Activity rows */
+.mk-activity { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mk-line-soft); }
+.mk-activity li { border-bottom: 1px solid var(--mk-line-soft); }
+.mk-activity a { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 14px; padding: 10px 2px; color: var(--mk-text); transition: background-color 0.18s var(--mk-ease), padding 0.18s var(--mk-ease); }
+.mk-activity a:hover { background: var(--mk-acid-soft); padding-left: 8px; }
+.mk-activity code { font: 500 12.5px "IBM Plex Mono", monospace; color: var(--mk-acid); }
+.mk-activity span { color: var(--mk-faint); }
+.mk-activity b { color: var(--mk-muted); font-weight: 400; transition: transform 0.18s var(--mk-ease); }
+.mk-activity a:hover b { transform: translate(2px, -2px); color: var(--mk-acid); }
+.mk-empty-row { margin: 0; padding: 14px 0; border-top: 1px solid var(--mk-line-soft); border-bottom: 1px solid var(--mk-line-soft); color: var(--mk-faint); font-size: 13px; }
+
+/* Empty / checking / offline: left-aligned on a quiet grid, not a centered card. */
+.mk-empty { flex: 1; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; border: 1px solid var(--mk-line-soft);
+  background-image: linear-gradient(var(--mk-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--mk-line-soft) 1px, transparent 1px);
+  background-size: 100% 52px, 25% 100%; background-position: 0 -1px; }
+.mk-empty-title { margin: 0 0 6px; font: 800 40px/0.95 "Barlow Condensed", Impact, sans-serif; text-transform: uppercase; color: var(--mk-text); }
+.mk-empty-body { margin: 0; max-width: 46ch; color: var(--mk-muted); font-size: 13px; }
+.mk-empty[data-state="checking"] .mk-empty-title { animation: mk-breathe 1.4s ease-in-out infinite; }
+.mk-empty[data-state="error"] .mk-empty-title { color: var(--mk-danger); }
+
+/* Trade */
+.mk-status { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--mk-line); color: var(--mk-warn); font-size: 13px; }
+.mk-wallet { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--mk-line-soft); }
+.mk-wallet-row { display: flex; align-items: center; gap: 10px; }
+.mk-wallet-row code { font: 500 13px "IBM Plex Mono", monospace; color: var(--mk-text); }
+.mk-wallet-row .mk-link { margin-left: auto; }
+.mk-wallet-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.mk-wallet-btn { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 1px solid var(--mk-line); background: var(--mk-bg); color: var(--mk-text); font: 600 14px Inter, sans-serif; cursor: pointer; text-decoration: none;
+  transition: border-color 0.16s var(--mk-ease), background-color 0.16s var(--mk-ease), transform 0.1s var(--mk-ease); }
+.mk-wallet-btn img { width: 20px; height: 20px; }
+.mk-wallet-btn span { margin-left: auto; color: var(--mk-acid); }
+.mk-wallet-btn.is-missing { color: var(--mk-muted); border-style: dashed; }
+.mk-wallet-btn.is-missing span { color: var(--mk-faint); }
+.mk-wallet-btn:hover:not(:disabled) { border-color: var(--mk-acid); background: var(--mk-raised); }
+.mk-wallet-btn:active:not(:disabled) { transform: translateY(1px); }
+.mk-wallet-btn:disabled { opacity: 0.5; cursor: progress; }
+.mk-wallet-btn[aria-busy="true"] span { animation: mk-breathe 1s ease-in-out infinite; }
+.mk-balances { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border: 1px solid var(--mk-line-soft); }
+.mk-balances div { padding: 8px 10px; }
+.mk-balances div + div { border-left: 1px solid var(--mk-line-soft); }
+.mk-balances dt { color: var(--mk-faint); }
+.mk-balances dd { margin: 2px 0 0; font: 500 15px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.mk-side { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--mk-line); margin-bottom: 18px; }
+.mk-side button { height: 44px; border: 0; background: transparent; color: var(--mk-muted); font-size: 12px; letter-spacing: 0.14em; cursor: pointer; transition: background-color 0.16s var(--mk-ease), color 0.16s var(--mk-ease); }
+.mk-side button + button { border-left: 1px solid var(--mk-line); }
+.mk-side button:hover:not([aria-pressed="true"]) { color: var(--mk-text); background: var(--mk-raised); }
+.mk-side button[aria-pressed="true"][data-side="buy"] { background: var(--mk-acid); color: var(--mk-bg); font-weight: 600; }
+.mk-side button[aria-pressed="true"][data-side="sell"] { background: var(--mk-danger); color: var(--mk-bg); font-weight: 600; }
+
+.mk-field-label { display: block; margin-bottom: 8px; }
+.mk-amount { display: flex; align-items: center; border: 1px solid var(--mk-line); background: var(--mk-bg); transition: border-color 0.16s var(--mk-ease), box-shadow 0.16s var(--mk-ease); }
+.mk-amount:hover { border-color: var(--mk-muted); }
+.mk-amount:focus-within { border-color: var(--mk-acid); box-shadow: 0 0 0 3px var(--mk-acid-soft); }
+.mk-amount[data-invalid="true"] { border-color: var(--mk-danger); }
+.mk-amount input { flex: 1; min-width: 0; height: 64px; padding: 0 14px; border: 0; outline: 0; background: transparent; color: var(--mk-text);
+  font: 700 34px "Barlow Condensed", Impact, sans-serif; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.mk-amount input::placeholder { color: var(--mk-line); }
+.mk-unit { padding: 0 14px; color: var(--mk-muted); font-size: 12px; }
+
+.mk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mk-chips button { height: 30px; padding: 0 10px; border: 1px solid var(--mk-line-soft); background: transparent; color: var(--mk-muted); cursor: pointer;
+  transition: border-color 0.14s var(--mk-ease), color 0.14s var(--mk-ease), background-color 0.14s var(--mk-ease); }
+.mk-chips button:hover:not(:disabled) { border-color: var(--mk-acid); color: var(--mk-text); }
+.mk-chips button[aria-pressed="true"] { border-color: var(--mk-acid); color: var(--mk-acid); background: var(--mk-acid-soft); }
+.mk-chips button:disabled { opacity: 0.35; cursor: not-allowed; }
+.mk-slip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin: 18px 0; }
+.mk-slip .mk-chips { margin: 0; }
+.mk-slip-custom { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; border: 1px solid var(--mk-line-soft); color: var(--mk-muted); font: 500 11px "IBM Plex Mono", monospace; }
+.mk-slip-custom:focus-within { border-color: var(--mk-acid); }
+.mk-slip-custom input { width: 42px; border: 0; outline: 0; background: transparent; color: var(--mk-text); font: inherit; text-align: right; -moz-appearance: textfield; }
+.mk-slip-custom input::-webkit-inner-spin-button, .mk-slip-custom input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mk-slip-custom input[aria-invalid="true"] { color: var(--mk-danger); }
+
+.mk-quote { min-height: 74px; padding: 12px 14px; border: 1px dashed var(--mk-line-soft); transition: border-color 0.2s var(--mk-ease), background-color 0.2s var(--mk-ease); }
+.mk-quote[data-ready="true"] { border-style: solid; border-color: var(--mk-line); background: var(--mk-bg); }
+.mk-quote dl { margin: 0; display: grid; gap: 6px; animation: mk-enter 0.25s var(--mk-ease) both; }
+.mk-quote dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mk-quote dt { color: var(--mk-faint); }
+.mk-quote dd { margin: 0; font: 500 13px "IBM Plex Mono", monospace; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mk-quote .mk-quote-main dd { font: 700 24px "Barlow Condensed", Impact, sans-serif; color: var(--mk-acid); }
+.mk-quote-idle { margin: 0; color: var(--mk-faint); font-size: 13px; }
+.mk-warn { margin: 0; color: var(--mk-warn); font-size: 13px; }
+
+.mk-submit { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 58px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--mk-acid); background: var(--mk-acid); color: oklch(0.2 0.02 130);
+  font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 0.12em; cursor: pointer; transition: background-color 0.16s var(--mk-ease), transform 0.1s var(--mk-ease); }
+.mk-submit b { font-size: 24px; font-weight: 400; transition: transform 0.18s var(--mk-ease); }
+.mk-submit:hover:not(:disabled) { background: var(--mk-acid-hover); }
+.mk-submit:hover:not(:disabled) b { transform: translate(3px, -3px); }
+.mk-submit:active:not(:disabled) { background: var(--mk-acid-press); transform: translateY(1px); }
+.mk-submit:disabled { background: transparent; border-color: var(--mk-line); color: var(--mk-faint); cursor: not-allowed; opacity: 1; }
+.mk-submit[aria-busy="true"] { cursor: progress; background: var(--mk-raised); border-color: var(--mk-acid); color: var(--mk-acid); }
+.mk-submit[aria-busy="true"] span { animation: mk-breathe 1s ease-in-out infinite; }
+.mk-hint { margin: 8px 0 0; color: var(--mk-faint); }
+.mk-message { margin: 14px 0 0; padding: 10px 12px; border-left: 0; border: 1px solid var(--mk-line); font-size: 13px; overflow-wrap: anywhere; animation: mk-enter 0.25s var(--mk-ease) both; }
+.mk-tx { display: inline-block; margin-top: 8px; }
+
+.mk-link { padding: 0; border: 0; background: none; color: var(--mk-acid); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mk-link:hover { color: var(--mk-text); }
+.mk-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; color: var(--mk-faint); text-align: left; }
+.mk-foot span { flex: 1; }
+.mk-foot .mk-link { white-space: nowrap; }
+
+.model-market-grid :is(button, a, input):focus-visible { outline: 2px solid var(--mk-acid); outline-offset: 2px; }
+.mk-amount input:focus-visible, .mk-slip-custom input:focus-visible { outline: 0; }
+
+@keyframes mk-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes mk-draw { to { stroke-dashoffset: 0; } }
+@keyframes mk-pulse { 0%, 100% { box-shadow: 0 0 0 0 oklch(0.94 0.2 122 / 0.5); } 50% { box-shadow: 0 0 0 5px oklch(0.94 0.2 122 / 0); } }
+@keyframes mk-breathe { 50% { opacity: 0.45; } }
+
+@media (max-width: 960px) {
+  .model-market-grid { grid-template-columns: 1fr; }
+  .mk-trade { order: -1; }
+}
+@media (max-width: 520px) {
+  .mk-panel { padding: 18px 16px 20px; }
+  .mk-stats { grid-template-columns: 1fr 1fr; }
+  .mk-stats div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--mk-line-soft); }
+  .mk-chart svg { height: 160px; }
+  .mk-foot { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-market-grid *, .model-market-grid { animation: none !important; transition: none !important; }
+  .mk-chart-line { stroke-dashoffset: 0; }
+}

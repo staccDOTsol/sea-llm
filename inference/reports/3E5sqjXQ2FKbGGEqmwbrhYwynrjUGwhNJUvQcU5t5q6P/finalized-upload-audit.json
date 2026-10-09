@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-10-06T23:05:23.982583+00:00",
+  "cluster": "custom",
+  "genesis": "3E5sqjXQ2FKbGGEqmwbrhYwynrjUGwhNJUvQcU5t5q6P",
+  "program": "BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB",
+  "programData": "EjsifiRc6wyNynfHUgyqVUjCqMwniUCp2Es92zMkAM32",
+  "programDeploymentSlot": 0,
+  "registry": "EZpV9751ZqMwwzZUhUvLkzn9GMhRX5T5UTjoKgNwvks8",
+  "weightAccounts": 569,
+  "totalAccountBytes": 4224531264,
+  "payloadBytesReadBackAtConfirmation": 4224458304,
+  "byteForByteReceipts": 570,
+  "finalizedSealedWeightHeaders": 569,
+  "finalizedRegistryDescriptors": 569,
+  "finalizedRegistrySeal": true,
+  "programDeploymentSlotUnchanged": true,
+  "finalizedContextSlot": 1063422,
+  "complete": true
+}

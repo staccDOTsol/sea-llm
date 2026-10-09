@@ -1,0 +1,203 @@
+{
+  "recordedAt": "2026-09-28T07:52:21.356786+00:00",
+  "run": {
+    "pid": 92612,
+    "startedAt": "2026-09-28T07:45:03.473908+00:00",
+    "log": "/Users/stacc/break-solana-chat/inference/deployment/upload-20260928T074503Z-fast.log",
+    "cluster": "testnet",
+    "lanes": 16,
+    "batch": 64,
+    "pipeline": 1,
+    "wireTransactionsPerSecond": 175,
+    "sealedAudit": "/Users/stacc/break-solana-chat/inference/reports/testnet-payload-audit-resume.json",
+    "previousPid": 86124
+  },
+  "status": {
+    "updatedAt": "2026-09-28T07:52:12.211Z",
+    "pid": 92612,
+    "startedAt": "2026-09-28T07:45:25.748Z",
+    "cluster": "testnet",
+    "program": "BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB",
+    "model": "Qwen/Qwen3-8B",
+    "lanes": 16,
+    "batchSize": 64,
+    "pipeline": 1,
+    "runConfirmedBytes": 127856768,
+    "confirmedPayloadBytes": 2692204544,
+    "totalPayloadBytes": 4224458304,
+    "runConfirmedWrites": 34015,
+    "runSealedAccounts": 21,
+    "writesPerSecond": 83.69,
+    "totalBytes": 4224531264,
+    "complete": false,
+    "running": true
+  },
+  "finalizedAudit": {
+    "file": "testnet-payload-audit-resume.json",
+    "complete": true,
+    "accounts": 315,
+    "payloadBytes": 2395835392
+  },
+  "auditReuseValidation": {
+    "checkedAt": "2026-09-28T07:51:37.935Z",
+    "cluster": "testnet",
+    "program": "BkWuzU3fn4NS7LXdBxH1j4gRyRw3ma35aNGytbANzUvB",
+    "programSha256": "fedd3ec0f00073444006b51cecf6a0df4d7488307f060503bdf43b7ba2275e16",
+    "programDeploymentSlot": "444012121",
+    "audit": "testnet-payload-audit-resume.json",
+    "reusableAccounts": 315,
+    "allPassed": true
+  },
+  "resumeChecks": [
+    {
+      "resumeVerified": "weight-338",
+      "address": "7LXLNVHE4ViNQ6wGi2yjLUo8MVf2PWisuFTtdTpi7HCJ",
+      "savedOffset": 3850368,
+      "verifiedOffset": 4091008,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446023130"
+    },
+    {
+      "resumeVerified": "weight-330",
+      "address": "4oUfP6LEWovubFiDgP63Ac6EmTmEXWUCYGApZ5ygoPGg",
+      "savedOffset": 6256768,
+      "verifiedOffset": 6256768,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023127"
+    },
+    {
+      "resumeVerified": "weight-341",
+      "address": "99wbvDeKPnS1VB1HrcMReG1zx6iaP7p8XXaMHeAHt5ZA",
+      "savedOffset": 2406528,
+      "verifiedOffset": 2406528,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023149"
+    },
+    {
+      "resumeVerified": "weight-332",
+      "address": "HsmvzrxYudt9hZsCgvKqjVCt2r7XVrAs376pWpQtuEYF",
+      "savedOffset": 6497408,
+      "verifiedOffset": 6497408,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023174"
+    },
+    {
+      "resumeVerified": "weight-328",
+      "address": "6kagmGDDiHoXRZuEKYtDRkePL8jaFMqYyJpCCze3CJ1P",
+      "savedOffset": 6738048,
+      "verifiedOffset": 6978688,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446023212"
+    },
+    {
+      "resumeVerified": "weight-329",
+      "address": "96dScUoBmSGn11RwWDjzWwhYYFLuhGXgrRyHLBNR8uUF",
+      "savedOffset": 8181888,
+      "verifiedOffset": 8181888,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023223"
+    },
+    {
+      "resumeVerified": "weight-335",
+      "address": "6yomc71hrGv8Pq25wSMxdGjpoVZRffq53xwHWmA1bdzd",
+      "savedOffset": 4572288,
+      "verifiedOffset": 4647488,
+      "rewoundBytes": 0,
+      "recoveredBytes": 75200,
+      "readSlot": "446023257"
+    },
+    {
+      "resumeVerified": "weight-322",
+      "address": "8VC7gsFWdoNjqR5kx7hR4heHhVyzAc5n3nkNa6Z6mDur",
+      "savedOffset": 9866368,
+      "verifiedOffset": 10107008,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446023282"
+    },
+    {
+      "resumeVerified": "weight-325",
+      "address": "2PinZXLydf7KqD1hkLwD7V84y7wZbrCfZ3gWozrjyZdU",
+      "savedOffset": 10272896,
+      "verifiedOffset": 10272896,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023308"
+    },
+    {
+      "resumeVerified": "weight-336",
+      "address": "BpyTyo1uckcvNpRVosL76ZiMEpaws2ksPe26EEGSfno2",
+      "savedOffset": 3369088,
+      "verifiedOffset": 3369088,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023333"
+    },
+    {
+      "resumeVerified": "weight-326",
+      "address": "ANSX9sXESeenRfYiisABGhnZPYmpZ8h2scpopDZYjecy",
+      "savedOffset": 9144448,
+      "verifiedOffset": 9385088,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446023366"
+    },
+    {
+      "resumeVerified": "weight-337",
+      "address": "C3cB3Gwo2uq5BCg27aVLG4e5ouwS32hv1veG4MeCU9oV",
+      "savedOffset": 4812928,
+      "verifiedOffset": 4888128,
+      "rewoundBytes": 0,
+      "recoveredBytes": 75200,
+      "readSlot": "446023391"
+    },
+    {
+      "resumeVerified": "weight-339",
+      "address": "59Hj9dVKwPebrC3KM8Y8LKPPziLMVjGrrnioJpv3cpV8",
+      "savedOffset": 4091008,
+      "verifiedOffset": 4331648,
+      "rewoundBytes": 0,
+      "recoveredBytes": 240640,
+      "readSlot": "446023416"
+    },
+    {
+      "resumeVerified": "weight-323",
+      "address": "9sBtZ8Adw4pDVPGQq7uXFF61Y5XkF3YnuJQ2SNXFsmGL",
+      "savedOffset": 8422528,
+      "verifiedOffset": 8422528,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023441"
+    },
+    {
+      "resumeVerified": "weight-340",
+      "address": "GMNXzZF7L9gKKAiwU1FpvYZ1xvkC7VGsniyP5Wkxs9pz",
+      "savedOffset": 2406528,
+      "verifiedOffset": 2406528,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023464"
+    },
+    {
+      "resumeVerified": "weight-342",
+      "address": "3NELJsQsRmK1mTYSrXtNqvJGpGAyndMwfaQsfU38qczA",
+      "savedOffset": 2165888,
+      "verifiedOffset": 2165888,
+      "rewoundBytes": 0,
+      "recoveredBytes": 0,
+      "readSlot": "446023497"
+    }
+  ],
+  "tests": {
+    "nodePassed": 17,
+    "relayPassed": 1,
+    "typecheck": "passed"
+  },
+  "performanceNote": "The relay now allows a bounded 175 wires/second. Recent confirmed throughput was about 111 writes/second, similar to the previous run; the validated benefit is avoiding repeated full downloads of audited immutable accounts. Deployment remains in progress."
+}
